@@ -1,30 +1,44 @@
-
 # Hivi's Art Studio
 
 A dark-themed digital art commission shop built for the COBOL Online Shop activity.
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/heaviliaa/hivis-art-studio)
 
-## Technology
+## Microsoft Learn Achievement
+
+Completed the **Code with GitHub Codespaces** training.
+
+[View My Microsoft Learn Achievement](https://learn.microsoft.com/api/achievements/share/en-us/JazzerinePinesMArado-1621/32NUMDWH?sharingId=18452CCE8D5F7442)
+
+## Technology Used
 
 - **Frontend:** HTML, CSS, JavaScript
-- **API / web server:** Python Flask
-- **Business logic:** GnuCOBOL
+- **API / Web Server:** Python Flask
+- **Business Logic:** GNU COBOL
 
-## How the three parts work together
+## Project Features
 
-1. The customer chooses commission types and quantities in the browser.
-2. JavaScript sends the quantities as JSON to Flask at `POST /api/order`.
-3. Flask passes the four quantities to the compiled COBOL program.
-4. COBOL checks available commission slots and calculates each subtotal and the grand total.
-5. COBOL prints the result. Flask reads it and returns JSON to the browser.
-6. JavaScript displays the result returned by the backend.
+- Displays digital art commission products with images and prices.
+- Allows customers to select commission types and quantities.
+- Calculates order subtotals and grand totals.
+- Checks available commission slots.
+- Connects the website to a Flask API.
+- Uses COBOL to perform order calculations and validations.
 
-**Important:** COBOL performs the order calculations and slot-limit checks. Flask handles the request, runs the COBOL program, and returns the result to the website.
+## How the Three Parts Work Together
 
-## Run in GitHub Codespaces
+1. The customer chooses commission types and quantities on the website.
+2. JavaScript sends the order information to the Flask API.
+3. Flask passes the quantities to the COBOL program.
+4. COBOL validates the quantities and calculates the subtotals and grand total.
+5. Flask receives the result and returns it to the website.
+6. JavaScript displays the order result to the customer.
 
-Open the repository in Codespaces, then run these commands one at a time:
+**Important:** COBOL performs the actual order calculations and commission-slot validation. Flask handles API communication between the frontend and COBOL backend.
+
+## How to Run in GitHub Codespaces
+
+Open the repository in Codespaces and run these commands one at a time:
 
 ```bash
 sudo apt-get update
@@ -37,11 +51,11 @@ python app.py
 
 When Codespaces asks, open port **5000** in the browser.
 
-The Flask app compiles the COBOL source automatically when needed.
+The Flask application compiles the COBOL source automatically when needed.
 
 ## Test the API
 
-With the app running, open a second terminal and run:
+With the application running, open a second terminal and run:
 
 ```bash
 curl -X POST http://127.0.0.1:5000/api/order \
@@ -49,19 +63,22 @@ curl -X POST http://127.0.0.1:5000/api/order \
   -d '{"quantities":{"portrait":1,"halfbody":2,"fullbody":0,"chibi":1}}'
 ```
 
-Expected total: **₱950** (₱150 + ₱600 + ₱200).
-
-To test stock validation, try requesting 11 portraits. The COBOL program should reject the order because only 10 portrait slots are available.
+Expected total: **₱950**
 
 ## Project Files
 
-- `app.py` — Flask routes and communication with COBOL
-- `cobol/commission.cob` — order validation, subtotals, and grand total
-- `templates/index.html` — storefront structure
-- `static/css/style.css` — visual design
-- `static/js/script.js` — quantity selection, API request, and result display
-- `static/images/` — commission artwork images
+- `app.py` – Flask API and backend communication
+- `cobol/commission.cob` – COBOL order calculations and validation
+- `templates/index.html` – Website structure
+- `static/css/style.css` – Website design
+- `static/js/script.js` – Product selection and API requests
+- `static/images/` – Commission product images
 
 ## Notes
 
 This is a classroom demonstration storefront. It calculates orders but does not collect payments or permanently reserve commission slots.
+
+---
+
+**Project:** Hivi's Art Studio  
+**Purpose:** COBOL Online Shopping Application
