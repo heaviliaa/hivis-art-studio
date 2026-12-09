@@ -10,6 +10,10 @@ Completed the **Code with GitHub Codespaces** training.
 
 [View My Microsoft Learn Achievement](https://learn.microsoft.com/api/achievements/share/en-us/JazzerinePinesMArado-1621/32NUMDWH?sharingId=18452CCE8D5F7442)
 
+## Website Preview
+
+[Open Hivi's Art Studio in GitHub Codespaces](https://codespaces.new/heaviliaa/hivis-art-studio)
+
 ## Technology Used
 
 - **Frontend:** HTML, CSS, JavaScript
