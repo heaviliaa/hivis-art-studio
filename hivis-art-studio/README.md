@@ -1,6 +1,6 @@
 # Hivi's Art Studio
 
-A dark-themed digital art commission shop built for the COBOL Online Shop activity.
+A digital art commission shop built for the COBOL Online Shop activity. Where people can commission an artist to create an artwork of their desired character or OC!
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/heaviliaa/hivis-art-studio)
 
