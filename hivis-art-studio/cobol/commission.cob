@@ -1,3 +1,4 @@
+
 identification division.
 program-id. commission-calculator.
 
@@ -5,6 +6,7 @@ environment division.
 
 data division.
 working-storage section.
+
 01 qty-portrait       pic 9(4) value 0.
 01 qty-halfbody       pic 9(4) value 0.
 01 qty-fullbody       pic 9(4) value 0.
@@ -20,11 +22,14 @@ working-storage section.
 01 arg-2              pic x(20).
 01 arg-3              pic x(20).
 01 arg-4              pic x(20).
+
 01 arg-count          pic 9.
 
 procedure division.
 main-logic.
+
     accept arg-count from argument-number
+
     if arg-count not = 4
         display "ERROR|Exactly four product quantities are required."
         move 1 to return-code
@@ -36,9 +41,29 @@ main-logic.
     accept arg-3 from argument-value
     accept arg-4 from argument-value
 
-    if arg-1 is not numeric or arg-2 is not numeric
-       or arg-3 is not numeric or arg-4 is not numeric
+    if function trim(arg-1) = spaces
+       or function trim(arg-2) = spaces
+       or function trim(arg-3) = spaces
+       or function trim(arg-4) = spaces
+        display "ERROR|All quantities are required."
+        move 1 to return-code
+        stop run
+    end-if
+
+    if function trim(arg-1) is not numeric
+       or function trim(arg-2) is not numeric
+       or function trim(arg-3) is not numeric
+       or function trim(arg-4) is not numeric
         display "ERROR|Quantities must be whole numbers."
+        move 1 to return-code
+        stop run
+    end-if
+
+    if function numval(arg-1) > 9999
+       or function numval(arg-2) > 9999
+       or function numval(arg-3) > 9999
+       or function numval(arg-4) > 9999
+        display "ERROR|Quantity is too large."
         move 1 to return-code
         stop run
     end-if
@@ -53,16 +78,19 @@ main-logic.
         move 1 to return-code
         stop run
     end-if
+
     if qty-halfbody > 8
         display "ERROR|Half-body commissions have only 8 available slots."
         move 1 to return-code
         stop run
     end-if
+
     if qty-fullbody > 5
         display "ERROR|Full-body commissions have only 5 available slots."
         move 1 to return-code
         stop run
     end-if
+
     if qty-chibi > 12
         display "ERROR|Chibi commissions have only 12 available slots."
         move 1 to return-code

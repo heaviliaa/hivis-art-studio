@@ -1,65 +1,165 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hivi's Art Studio | Digital Commissions</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">H</span><span>hivi's <b>art studio</b></span></a>
+    <a class="brand" href="#">
+      <span class="brand-mark">H</span>
+      <span>hivi's <b>art studio</b></span>
+    </a>
     <a class="top-link" href="#commissions">Explore commissions <span>↗</span></a>
   </header>
 
   <main>
     <section class="hero">
-      <div class="eyebrow"><span class="eyebrow-line"></span> DIGITAL ART COMMISSIONS</div>
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span>
+        DIGITAL ART COMMISSIONS
+      </div>
+
       <h1>Bring your ideas<br>to <em>life.</em></h1>
-      <p class="hero-copy">A little corner for characters, stories, and all the details that make them yours.</p>
-      <a class="primary-link" href="#commissions">Browse commissions <span>↓</span></a>
-      <div class="hero-note"><span class="sparkle">✦</span> Made with care, one commission at a time.</div>
-      <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+
+      <p class="hero-copy">
+        A little corner for characters, stories, and all the details that make them yours.
+      </p>
+
+      <a class="primary-link" href="#commissions">
+        Browse commissions <span>↓</span>
+      </a>
+
+      <div class="hero-note">
+        <span class="sparkle">✦</span>
+        Made with care, one commission at a time.
+      </div>
+
+      <div class="hero-orbit orbit-a"></div>
+      <div class="hero-orbit orbit-b"></div>
       <div class="hero-stamp">ART<br>MADE<br>WITH ♥</div>
     </section>
 
     <section class="shop-section" id="commissions">
       <div class="section-heading">
-        <div><div class="eyebrow"><span class="eyebrow-line"></span> THE COMMISSION MENU</div><h2>Choose your <em>style.</em></h2></div>
-        <p>Select the commission types and quantities you want. Your total will be calculated when you place your order.</p>
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            THE COMMISSION MENU
+          </div>
+          <h2>Choose your <em>style.</em></h2>
+        </div>
+
+        <p>
+          Select the commission types and quantities you want.
+          Your total will be calculated when you place your order.
+        </p>
       </div>
 
       <div class="shop-layout">
         <div class="product-grid">
+
           {% for product in products %}
+
           <article class="product-card">
-            <div class="art-preview preview-{{ product.id }}"><span>{{ product.symbol }}</span><small>HIVI'S STUDIO</small></div>
-            <div class="product-info">
-              <div class="product-top"><h3>{{ product.name }}</h3><span class="price">₱{{ "{:,}".format(product.price) }}</span></div>
-              <p>{{ product.description }}</p>
-              <div class="product-bottom"><span class="stock">{{ product.stock }} slots available</span><label class="quantity-control">Qty <input class="quantity" type="number" min="0" max="{{ product.stock }}" value="0" data-id="{{ product.id }}" aria-label="Quantity for {{ product.name }}"></label></div>
+
+            <div class="art-preview">
+              {% if product.id == 'halfbody' %}
+                <img
+                  src="{{ url_for('static', filename='images/half-body.jpg') }}"
+                  alt="Half-body commission artwork"
+                >
+              {% else %}
+                <img
+                  src="{{ url_for('static', filename='images/' + product.id + '.jpg') }}"
+                  alt="{{ product.name }} artwork"
+                >
+              {% endif %}
             </div>
+
+            <div class="product-info">
+              <div class="product-top">
+                <h3>{{ product.name }}</h3>
+                <span class="price">₱{{ "{:,}".format(product.price) }}</span>
+              </div>
+
+              <p>{{ product.description }}</p>
+
+              <div class="product-bottom">
+                <span class="stock">{{ product.stock }} slots available</span>
+
+                <label class="quantity-control">
+                  Qty
+                  <input
+                    class="quantity"
+                    type="number"
+                    min="0"
+                    max="{{ product.stock }}"
+                    value="0"
+                    data-id="{{ product.id }}"
+                    aria-label="Quantity for {{ product.name }}"
+                  >
+                </label>
+              </div>
+            </div>
+
           </article>
+
           {% endfor %}
+
         </div>
 
         <aside class="order-panel">
           <div class="panel-kicker">YOUR SELECTION</div>
           <h3>Order summary</h3>
-          <div id="summary-items" class="summary-items"><p class="empty-state">Your chosen commissions will appear here.</p></div>
-          <div class="summary-total"><span>Estimated total</span><strong id="estimated-total">₱0</strong></div>
-          <button id="place-order" class="order-button">Calculate my order <span>↗</span></button>
-          <p class="panel-footnote">Final totals are processed by our COBOL order system.</p>
-          <div id="order-message" class="order-message" role="status" aria-live="polite"></div>
+
+          <div id="summary-items" class="summary-items">
+            <p class="empty-state">
+              Your chosen commissions will appear here.
+            </p>
+          </div>
+
+          <div class="summary-total">
+            <span>Estimated total</span>
+            <strong id="estimated-total">₱0</strong>
+          </div>
+
+          <button id="place-order" class="order-button">
+            Calculate my order <span>↗</span>
+          </button>
+
+          <p class="panel-footnote">
+            Final totals are processed by our COBOL order system.
+          </p>
+
+          <div
+            id="order-message"
+            class="order-message"
+            role="status"
+            aria-live="polite"
+          ></div>
         </aside>
       </div>
     </section>
   </main>
-  <footer><span>HIVI'S ART STUDIO</span><span>Illustrations made with imagination ✦</span></footer>
+
+  <footer>
+    <span>HIVI'S ART STUDIO</span>
+    <span>Illustrations made with imagination ✦</span>
+  </footer>
+
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
